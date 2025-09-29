@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelShift | Transform your perspective </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Travel<span>Shift</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#tours">Tours</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Discover the World with TravelShift</h1>
+            <p>Explore breathtaking destinations and create unforgettable memories with our expertly crafted travel experiences.</p>
+            <a href="#tours" class="btn">Explore Tours</a>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <h2 class="section-title">Popular Destinations</h2>
+            <div class="destinations-grid" id="destinations-grid">
+                <!-- Destination cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Section -->
+    <section class="tours" id="tours">
+        <div class="container">
+            <h2 class="section-title">Featured Tours</h2>
+            <div class="filter-container">
+                <input type="text" class="search-box" id="search-box" placeholder="Search tours...">
+                <select class="filter-dropdown" id="destination-filter">
+                    <option value="all">All Destinations</option>
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+                <select class="filter-dropdown" id="duration-filter">
+                    <option value="all">Any Duration</option>
+                    <option value="short">1-5 Days</option>
+                    <option value="medium">6-10 Days</option>
+                    <option value="long">11+ Days</option>
+                </select>
+                <input type="range" class="price-slider" id="price-slider" min="10000" max="500000" value="500000" step="10000">
+                <div id="price-value">Max Price: ₹5,00,000</div>
+            </div>
+            <div class="tours-grid" id="tours-grid">
+                <!-- Tour cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Tour Section -->
+    <section class="custom-tour" id="custom-tour">
+        <div class="container">
+            <h2 class="section-title">Create Your Custom Tour</h2>
+            <div class="custom-tour-form">
+                <form id="custom-tour-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="custom-destination">Destination</label>
+                            <select id="custom-destination" class="form-control" required>
+                                <option value="">Select Destination</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-duration">Duration (Days)</label>
+                            <input type="number" id="custom-duration" class="form-control" min="1" max="30" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="custom-travelers">Number of Travelers</label>
+                            <input type="number" id="custom-travelers" class="form-control" min="1" max="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-budget">Budget per Person (₹)</label>
+                            <input type="number" id="custom-budget" class="form-control" min="10000" max="500000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="custom-interests">Travel Interests</label>
+                        <div class="interest-tags">
+                            <label class="interest-tag">
+                                <input type="checkbox" name="interests" value="adventure"> Adventure
+                            </label>
+                            <label class="interest-tag">
+                                <input type="checkbox" name="interests" value="culture"> Culture
+                            </label>
+                            <label class="interest-tag">
+                                <input type="checkbox" name="interests" value="beach"> Beach
+                            </label>
+                            <label class="interest-tag">
+                                <input type="checkbox" name="interests" value="wildlife"> Wildlife
+                            </label>
+                            <label class="interest-tag">
+                                <input type="checkbox" name="interests" value="luxury"> Luxury
+                            </label>
+                            <label class="interest-tag">
+                                <input type="checkbox" name="interests" value="budget"> Budget
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Create Custom Tour</button>
+                </form>
+                <div class="custom-tour-preview" id="custom-tour-preview">
+                    <h3>Your Custom Tour Preview</h3>
+                    <div id="preview-content">
+                        <p>Fill out the form to see your custom tour preview</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Widget -->
+    <section class="booking-widget" id="booking">
+        <div class="container">
+            <div class="booking-container">
+                <h2 class="section-title" style="color: white;">Book Your Adventure</h2>
+                <form class="booking-form" id="booking-form">
+                    <div class="form-group">
+                        <label for="tour-select">Select Tour</label>
+                        <select id="tour-select" class="form-control" required>
+                            <option value="">Choose a tour</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="date" id="end-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelers">Travelers</label>
+                        <select id="travelers" class="form-control" required>
+                            <option value="1">1 Traveler</option>
+                            <option value="2">2 Travelers</option>
+                            <option value="3">3 Travelers</option>
+                            <option value="4">4 Travelers</option>
+                            <option value="5">5+ Travelers</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="grid-column: 1 / -1; margin-top: 20px;">Calculate Price</button>
+                </form>
+                <div class="price-display" id="price-display">
+                    Your estimated price will appear here
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Travelers Say</h2>
+            <div class="testimonials-slider">
+                <button class="slider-arrow slider-prev" id="slider-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="testimonials-container" id="testimonials-container">
+                    <!-- Testimonials will be populated by JavaScript -->
+                </div>
+                <button class="slider-arrow slider-next" id="slider-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="slider-controls" id="slider-controls">
+                    <!-- Slider controls will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                            <div class="error-message" id="name-error">Please enter your name</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                            <div class="error-message" id="email-error">Please enter a valid email address</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                            <div class="error-message" id="message-error">Please enter your message</div>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Our Location</h3>
+                                <p>123 Travel Street, Mumbai, Maharashtra 400001</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Phone Number</h3>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>Email Address</h3>
+                                <p>info@travelshift.in</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.752834986583!2d72.82821431539593!3d19.07555798701346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6309b7a3c9d%3A0x6c7f1b1a3b3b3b3b!2sGateway%20of%20India!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Travel<span>Shift</span></div>
+                    <p>Creating unforgettable travel experiences since 2010. Your journey of a lifetime starts with us.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#tours">Tours</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Booking Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive travel inspiration and exclusive deals.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TravelShift Travels. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
